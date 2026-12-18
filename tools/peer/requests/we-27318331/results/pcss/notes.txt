@@ -21,9 +21,12 @@ Settings (set in config.json with WE closed, then WE restarted; not through the 
 Each still taken 5 s after openWallpaper. That is longer than the 2 s in the
 request, because the change here is a project load, not a live toggle.
 
-Greyed-out Soft shadows option: not observed. Settings were changed in
-config.json, not in the Settings page, so I never saw that checkbox. WE accepted
-pcss = true with shadows = high and with shadows = ultra.
+Greyed-out Soft shadows option: checked afterwards in Settings > Performance by
+changing the Shadows drop-down without saving (then Cancel). The "Soft shadows (PCSS)"
+checkbox is dimmed (greyed out) at Shadows Disabled, Low and Medium, and active at
+High and Ultra. Ultra also shows a warning icon next to the drop-down. The captures
+themselves were set through config.json, and WE accepted pcss = true at High and
+at Ultra.
 
 What the stills show (mean absolute luma difference over the full frame):
   spot: off vs on  pen0 0.01, pen1 0.02, pen4 0.13; on4 vs on4-ultra 0.88
