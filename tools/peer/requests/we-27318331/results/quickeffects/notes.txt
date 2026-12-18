@@ -1,0 +1,51 @@
+Quick Effects project, request #732
+
+WE version: 2.9.0.50 (Steam build 27428392, newer than the requested 27318331).
+Display: laptop panel, 1920x1080 physical, Windows scaling 125%. Desktop icons
+hidden. The taskbar is in the bottom 60 px.
+
+Where Quick Effects lives in this build: not in the editor's Create Wallpaper dialog.
+It's in the browser window, under Open Wallpaper > "Open background image (quick
+effects)". You pick an image and WE applies it as a local-image wallpaper. A
+"Quick effects" list then appears in the right-hand Wallpaper Settings panel, one
+checkbox per effect. Ticking an effect makes WE write the project to
+projects/myquickeffects/<image name>/. Depth parallax took about 15 s and cloud
+motion about 20 s to process the first time. The panel ends with "Save Defaults and
+Open in Editor" (not used).
+
+Source image: lake.jpg, a 3840x2400 landscape with sky, water, snow-capped hills
+and trees. It's a copy of the Windows 11 stock wallpaper
+C:\Windows\Web\Wallpaper\ThemeC\img28.jpg (Microsoft), so swap it for a freely
+licensed photo if this repo is public. WE copied it into the project folder.
+
+quickeffects-1.zip: the whole projects/myquickeffects/lake folder (project.json,
+scene.json, quickeffectreference.json, effects/, materials/, models/, particles/,
+presets/, quickeffects/, shaders/, preview.jpg). No second project: every effect
+could be on at the same time, and none excluded another.
+
+Effects on in quickeffects-1, all at their default values:
+  Depth parallax (strength 0.5, perspective 1, zoom 1)
+  Heat haze (depth start 0.7, end 1, strength 0.07, scale 0.2, speed 1)
+  Water ripple (strength 0.05, speed 1)
+  Cloud motion (speed 0.1, distortion 0.1)
+  Reactive fog (height 50, density 0.98, motion 8, cursor interaction on,
+    influence 0.4, viscosity 1, curling 8)
+  Light shafts (intensity 1, density 1)
+  Snow (amount 1, size 1, image collisions on)
+  Rain (amount 1, size 1, angle 0, depth 0, image collisions on)
+  Screen drops (count 1, speed 1)
+  Dust motes (count 1, size 1)
+  Light sparkle (count 1, size 1)
+  Underwater (caustics 0.5, distortion 0.3, speed 0.5)
+Scene layers WE wrote: Sky (scroll + waterripple), lake (blend,
+quickeffects/waterripple, quickeffects/heathaze, depthparallax), Reactive fog
+simulation (fluidsimulation), Reactive fog, Weather depth, Snow / Rain perspective
+(+ transforms), Dust motes, Light sparkle, Light shafts - corner (lightshafts),
+Post-processing Layer (wateroverlay, watercaustics), Rain screen drops 1080p.
+
+quickeffects-1.png: the project playing as the wallpaper, about 45 s after the
+last effect was turned on. The mouse cursor sat at (1712, 984), not over the
+captured area, and depth parallax follows it. That is why the sun sits right of
+centre. Settings at capture: postprocessing enabled, shadows medium,
+volumetrics medium, pcss off, fps 30. The first few seconds after applying showed
+a flat grey frame (WE's transition) before the scene appeared.
