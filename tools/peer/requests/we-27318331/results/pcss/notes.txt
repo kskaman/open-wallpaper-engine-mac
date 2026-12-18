@@ -1,0 +1,33 @@
+Soft shadows (PCSS) captures, request #731
+
+WE version: 2.9.0.50 (Steam build 27428392, newer than the requested 27318331).
+Display: laptop panel, 1920x1080 physical, Windows scaling 125% (WE renders at the
+full 1920x1080). The 100%-scaled 1920x1080 external monitor was in use, so the laptop
+panel was used instead. Desktop icons hidden. The Windows taskbar (bottom 60 px,
+y 1020-1079) is in every still: it can't be hidden without changing a system setting.
+The scene's camera framing is unaffected.
+
+Projects: the six pcss-* folders from ../../pcss/, copied to
+projects/myprojects/ and opened with
+  wallpaper64.exe -control openWallpaper -file <project.json> -monitor 0
+WE read the hand-written .mdl files fine, so no hand-built scene was needed.
+
+Settings (set in config.json with WE closed, then WE restarted; not through the UI):
+  postprocessing = enabled, msaa = none, ssao = disabled, reflection = true,
+  volumetrics = medium, preset = medium, fps = 15
+  *-off.png        shadows = high,  pcss = false
+  *-on.png         shadows = high,  pcss = true
+  *-on-ultra.png   shadows = ultra, pcss = true
+Each still taken 5 s after openWallpaper. That is longer than the 2 s in the
+request, because the change here is a project load, not a live toggle.
+
+Greyed-out Soft shadows option: not observed. Settings were changed in
+config.json, not in the Settings page, so I never saw that checkbox. WE accepted
+pcss = true with shadows = high and with shadows = ultra.
+
+What the stills show (mean absolute luma difference over the full frame):
+  spot: off vs on  pen0 0.01, pen1 0.02, pen4 0.13; on4 vs on4-ultra 0.88
+  sun:  off vs on  pen0 0.01, pen1 0.01, pen4 0.04; on4 vs on4-ultra 0.85
+  With PCSS off, penumbra has no effect (pen0 vs pen1 off = 0.00).
+  With PCSS on, penumbra 4 visibly softens the shadow edge. Penumbra 0 and 1 are
+  almost the same as off.
