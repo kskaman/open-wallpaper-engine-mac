@@ -1,0 +1,25 @@
+Hinata volumetric light, PR #735 (Workshop 3352730400, "Hinata Uzumaki", contentrating Questionable)
+
+WE version: 2.9.0.50 (Steam build 27428392, newer than the requested 27318331).
+Display: laptop panel, 1920x1080 physical, Windows scaling 125% (WE renders at the
+full 1920x1080). Desktop icons hidden. The taskbar is in the bottom 60 px. The
+measured wedge (x 300-700, y 0-400) is clear of it.
+
+Settings (config.json, with WE closed and then restarted for each level):
+  postprocessing = enabled, shadows = medium, pcss = false, msaa = none,
+  ssao = disabled, reflection = true, preset = medium, fps = 15
+  vol_off.png    volumetrics = disabled
+  vol_low.png    volumetrics = low
+  vol_medium.png volumetrics = medium
+  vol_high.png   volumetrics = high
+User properties left at their defaults (Day And Time, Media, black wallpaper all on).
+Each still taken 10 s after openWallpaper.
+
+Mean luma (0-255) of x 300-700, y 0-400 / whole frame:
+  vol_off     15.02 / 52.62
+  vol_low     24.78 / 55.14
+  vol_medium  24.85 / 55.11
+  vol_high    24.84 / 55.09
+As on 2.8.0.42, the spot cone appears only when volumetrics is not disabled, and
+low, medium and high look the same. The wallpaper's clock reads 03:51-03:52
+across the set.
