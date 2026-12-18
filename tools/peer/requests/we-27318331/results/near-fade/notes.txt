@@ -1,0 +1,28 @@
+Particles fading near the camera, request #730
+
+Wallpaper: Workshop 3378346807, "3D Snowflakes" by SAB64, contentrating Everyone.
+I subscribed to it through WE's Workshop tab on this PC. Flakes pass close to the
+camera, so no substitute was needed.
+User properties: all at their defaults, none changed (Camera Style Auto, Camera
+Speed -0.05, Camera Zoom 75, Frost off, and so on). The auto camera moves and the
+background tint drifts over time.
+
+WE version: 2.9.0.50 (Steam build 27428392, newer than the requested 27318331).
+Display: laptop panel, 1920x1080 physical, Windows scaling 125% (WE renders at the
+full 1920x1080). Desktop icons hidden. The taskbar is in the bottom 60 px. The mouse
+was not moved during the capture.
+
+Settings (config.json, with WE closed and then restarted):
+  postprocessing = enabled, shadows = medium, pcss = false, volumetrics = medium,
+  msaa = none, ssao = disabled, reflection = true, preset = medium
+  fps = 30. The user's own setting is 15. I raised it so the 30 fps clip holds
+  distinct frames.
+
+Timing, measured from the openWallpaper command:
+  near-fade-1.png  10.26 s
+  near-fade-2.png  11.24 s
+  near-fade-3.png  12.21 s
+  near-fade.mp4    starts at 13.08 s, 5.03 s long, 1920x1080, 30 fps nominal.
+                   ffmpeg gdigrab, cursor not drawn, x264 ultrafast, crf 16.
+                   gdigrab delivered 127 frames, about 25 a second, so a few frames
+                   are repeats. Timestamps are real time.
